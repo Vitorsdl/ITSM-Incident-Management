@@ -1,0 +1,39 @@
+# Java/Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+/.idea/
+/.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+
+# Docker
+*.pid
+
+# Local credentials and private keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Local database backups
+*.dump
+*.backup
+*.sql.gz
+
+# Local validation artifacts
+/cp04-evidence-*/
+/evidence-private/
+/local-artifacts/

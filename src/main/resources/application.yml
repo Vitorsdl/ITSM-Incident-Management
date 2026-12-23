@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: itsm-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/itsm}
+    username: ${DB_USERNAME:itsm}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  security:
+    jwt:
+      secret-base64: ${JWT_SECRET_BASE64:}
+      expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+
+itsm:
+  bootstrap-admin:
+    enabled: ${ITSM_BOOTSTRAP_ADMIN_ENABLED:true}
+    username: ${ITSM_BOOTSTRAP_ADMIN_USERNAME:}
+    email: ${ITSM_BOOTSTRAP_ADMIN_EMAIL:}
+    display-name: ${ITSM_BOOTSTRAP_ADMIN_DISPLAY_NAME:}
+    password: ${ITSM_BOOTSTRAP_ADMIN_PASSWORD:}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.springframework.web: INFO
